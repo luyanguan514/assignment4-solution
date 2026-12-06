@@ -1,31 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Columbina's Greeting · Module 4</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Columbina's Celestial Greeting Garden — a dreamy, moonlit greeting experience inspired by Genshin Impact." />
+  <title>Columbina's Celestial Greeting Garden</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-  <!-- 1. CSS Link -->
-  <link rel="stylesheet" href="css/styles.css">
+  <!-- ============================================================
+       DECORATIVE BACKDROP
+       Pure decoration — hidden from screen readers with aria-hidden.
+       The actual visuals come from styles.css (.stars, .moon, .feathers).
+       ============================================================ -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="feathers">
+      <span>🪶</span>
+      <span>🪶</span>
+      <span>🪶</span>
+      <span>✨</span>
+      <span>✨</span>
+      <span>✧</span>
+    </div>
+  </div>
 
-  <!-- REQUIRED: do not remove -->
-  <script>
-    var names = []; // DO NOT REMOVE
-  </script>
+  <!-- ============================================================
+       HERO SECTION
+       Title, subtitle, welcome text, and the character illustration.
+       ============================================================ -->
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Columbina's Celestial Greeting Garden</h1>
+      <p class="subtitle">A little greeting from the moonlit garden...</p>
+      <p class="welcome">
+        Welcome, traveler. The moon is listening, and the stars remember every
+        name whispered here. Shall we begin?
+      </p>
+    </div>
 
+    <figure class="hero-art">
+      <!--
+        If you have your own Columbina artwork, replace the src with your file.
+        Any size works — CSS caps it at 340px on desktop and 220px on mobile.
+        Keep the alt text descriptive for accessibility.
+      -->
+      <img
+        src="images/columbina.svg"
+        alt="A dreamy illustration of Columbina standing in a moonlit garden"
+      />
+      <figcaption class="sr-only">Columbina, the celestial gardener</figcaption>
+    </figure>
+  </header>
+
+  <!-- ============================================================
+       GREETING SECTION (main interactive area)
+       ============================================================ -->
+  <main class="greeting-section" id="greeting">
+    <h2>Whose name shall I sing for today?</h2>
+
+    <!--
+      FORM — submitting this triggers script.js's handleGreeting().
+      `novalidate` lets us show our own friendly prompt instead of the
+      browser's default popup when the field is empty.
+    -->
+    <form id="greeting-form" class="greeting-form" novalidate>
+      <label for="name-input">Name</label>
+      <input
+        id="name-input"
+        name="name"
+        type="text"
+        placeholder="Whisper a name..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="greet-btn">Meet Columbina ♡</button>
+    </form>
+
+    <!--
+      OUTPUT AREA — script.js fills this with "Hello, X ♡" or "Goodbye, X ♡".
+      role="status" + aria-live="polite" lets screen readers announce the
+      result automatically after the button is clicked.
+    -->
+    <div
+      id="greeting-output"
+      class="greeting-output"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <!--
+      ANIMATED CHARACTER — drawn entirely in CSS (no image needed).
+      The .wave and .farewell classes are toggled by script.js.
+      aria-hidden because it's decorative; the text message above is the
+      accessible version.
+    -->
+    <div class="character" id="character" aria-hidden="true">
+      <div class="character-figure">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+      </div>
+      <div class="particles" id="particles"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       HISTORY SECTION
+       script.js adds <li> elements here each time a name is greeted.
+       ============================================================ -->
+  <section class="history-section" aria-labelledby="history-title">
+    <h2 id="history-title">Whispers from the Garden</h2>
+    <ul id="history-list" class="history-list">
+      <li class="empty-note">No names have been whispered yet...</li>
+    </ul>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <p>Made with moonlit affection ♡</p>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS — ORDER MATTERS!
+       1. SpeakHello.js       → defines window.helloSpeaker
+       2. SpeakGoodBye.js     → defines window.byeSpeaker
+       3. script.js           → uses BOTH libraries above
+
+       If you swap the order, you'll get
+       "ReferenceError: helloSpeaker is not defined".
+       ============================================================ -->
   <script src="SpeakHello.js"></script>
   <script src="SpeakGoodBye.js"></script>
   <script src="script.js"></script>
-</head>
-<body>
-  <main class="moon-stage">
-    <h1 class="title">Columbina's Greeting</h1>
-    <p class="subtitle">"Hello… or Good Bye? The moon decides."</p>
 
-    <!-- 2. The container for the chips -->
-    <section class="name-list" id="name-list"></section>
-
-    <p class="hint">Open the DevTools Console (F12) to see the greetings.</p>
-  </main>
 </body>
 </html>
