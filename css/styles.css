@@ -1,1 +1,87 @@
+:root {
+  --moonlight-white: #F5EEF3;
+  --columbina-pink: #E8C9D8;
+  --dreamy-lavender: #C7BDD9;
+  --silver-moon: #AAA5B5;
+}
 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Georgia", "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 20% 15%, var(--columbina-pink) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, var(--dreamy-lavender) 0%, transparent 50%),
+    var(--moonlight-white);
+  color: var(--silver-moon);
+}
+
+.moon-stage {
+  width: min(680px, 92vw);
+  padding: 2.5rem 2rem;
+  border-radius: 1.5rem;
+  background: rgba(245, 238, 243, 0.75);
+  border: 1px solid var(--dreamy-lavender);
+  box-shadow:
+    0 0 40px rgba(199, 189, 217, 0.45),
+    inset 0 0 20px rgba(232, 201, 216, 0.25);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.title {
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: var(--silver-moon);
+  text-shadow: 0 0 12px var(--columbina-pink);
+}
+
+.subtitle {
+  margin: 0.5rem 0 1.5rem;
+  font-style: italic;
+  color: var(--dreamy-lavender);
+}
+
+.name-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  min-height: 50px; /* Just in case */
+}
+
+.name-chip {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--dreamy-lavender);
+  background: var(--moonlight-white);
+  color: var(--silver-moon);
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.name-chip:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px var(--columbina-pink);
+}
+
+/* Goodbye = moon-cold lavender, Hello = warm pink */
+.name-chip.goodbye {
+  background: var(--dreamy-lavender);
+  color: var(--moonlight-white);
+}
+
+.name-chip.hello {
+  background: var(--columbina-pink);
+  color: var(--silver-moon);
+}
+
+.hint {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--dreamy-lavender);
+}
