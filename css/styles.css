@@ -78,6 +78,12 @@ body {
   opacity: 0.55;
   animation: drift 14s linear infinite;
 }
+.feathers span:nth-child(1)  { left: 8%;  animation-delay: 0s; }
+.feathers span:nth-child(2)  { left: 35%; animation-delay: 3s; }
+.feathers span:nth-child(3)  { left: 62%; animation-delay: 6s; }
+.feathers span:nth-child(4)  { left: 20%; animation-delay: 2s; font-size: 14px; }
+.feathers span:nth-child(5)  { left: 50%; animation-delay: 8s; font-size: 16px; }
+.feathers span:nth-child(6)  { left: 80%; animation-delay: 4s; }
 .feathers span:nth-child(7)  { left: 14%; animation-delay: 1s; }
 .feathers span:nth-child(8)  { left: 26%; animation-delay: 7s; }
 .feathers span:nth-child(9)  { left: 42%; animation-delay: 5s; }
@@ -107,13 +113,14 @@ body {
 }
 
 /* ============================================================
-   5. HERO
+   5. HERO  (single centered column — illustration removed)
    ============================================================ */
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: center;
+  text-align: center;
   padding-top: 4rem;
   padding-bottom: 3rem;
 }
@@ -132,21 +139,10 @@ body {
   color: var(--ink-soft);
   margin: 0 0 1rem;
 }
-.welcome { max-width: 42ch; color: var(--ink-soft); }
-
-.hero-art {
-  margin: 0;
-  display: flex; justify-content: center;
-}
-.hero-art img {
-  width: 100%;
-  max-width: 340px;
-  filter: drop-shadow(0 12px 30px rgba(185,166,224,0.5));
-  animation: gentleFloat 7s ease-in-out infinite alternate;
-}
-@keyframes gentleFloat {
-  from { transform: translateY(0) rotate(-1deg); }
-  to   { transform: translateY(-12px) rotate(1deg); }
+.welcome {
+  max-width: 42ch;
+  margin: 0 auto;
+  color: var(--ink-soft);
 }
 
 /* ============================================================
@@ -366,13 +362,12 @@ body {
    ============================================================ */
 @media (max-width: 720px) {
   .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
     padding-top: 2.5rem;
   }
-  .hero-art img { max-width: 220px; }
-  .welcome { margin: 0 auto; }
-  .moon { width: 80px; height: 80px; top: 3%; right: 5%; }
+  .moon {
+    width: 80px; height: 80px;
+    top: 3%; right: 5%;
+  }
 }
 
 /* ============================================================
