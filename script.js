@@ -31,37 +31,31 @@
 
 (function () {
   "use strict";
- 
+
   var form          = document.getElementById("greeting-form");
   var input         = document.getElementById("name-input");
   var output        = document.getElementById("greeting-output");
   var character     = document.getElementById("character");
   var particleLayer = document.getElementById("particles");
-  var historyList   = document.getElementById("history-list"); 
-  
+  var historyList   = document.getElementById("history-list");
+
   if (!form || !input || !output || !character || !particleLayer || !historyList) {
     console.error("One or more expected elements are missing from index.html.");
     return;
   }
-
+  
   function classifyName(name) {
     var first = name.trim().charAt(0).toLowerCase();
     return first === "j" ? "goodbye" : "hello";
   }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  
   function resetCharacter() {
     character.classList.remove("wave", "farewell");
     // Reading offsetWidth forces the browser to recalculate layout,
     // which is how we "restart" the CSS animation cleanly.
     void character.offsetWidth;
   }
-  
+
   function spawnParticles(kind) {
     var symbols = kind === "hello"
       ? ["♡", "✿", "✦", "❀"]
@@ -117,24 +111,21 @@
 
     var raw = input.value.trim();
 
-    // Friendly nudge for an empty submission.
     if (raw === "") {
       output.className = "greeting-output show";
       output.textContent = "Please whisper a name first...";
       return;
     }
 
-    // Same rule as Part A.
     var kind = classifyName(raw);
 
-    // Title-case the name for display: "james" → "James"
     var displayName = raw.charAt(0).toUpperCase() + raw.slice(1);
-
+    
     output.className = "greeting-output show " + kind;
     output.textContent = kind === "hello"
       ? "Hello, " + displayName + " ♡"
       : "Goodbye, " + displayName + " ♡";
-
+    
     resetCharacter();
     if (kind === "hello") {
       character.classList.add("wave");
@@ -143,7 +134,6 @@
     }
     spawnParticles(kind);
 
-    // -------- Update the history list --------
     addHistory(displayName, kind);
 
     if (kind === "goodbye") {
@@ -152,8 +142,6 @@
       helloSpeaker.speak(displayName);
     }
 
-    // Clear the input and focus it again so it's ready for the
-    // next name without the user having to click back into it.
     input.value = "";
     input.focus();
   }
