@@ -78,12 +78,16 @@ body {
   opacity: 0.55;
   animation: drift 14s linear infinite;
 }
-.feathers span:nth-child(1) { left: 8%;  animation-delay: 0s; }
-.feathers span:nth-child(2) { left: 35%; animation-delay: 3s; }
-.feathers span:nth-child(3) { left: 62%; animation-delay: 6s; }
-.feathers span:nth-child(4) { left: 20%; animation-delay: 2s; font-size: 14px; }
-.feathers span:nth-child(5) { left: 50%; animation-delay: 8s; font-size: 16px; }
-.feathers span:nth-child(6) { left: 80%; animation-delay: 4s; }
+.feathers span:nth-child(7)  { left: 14%; animation-delay: 1s; }
+.feathers span:nth-child(8)  { left: 26%; animation-delay: 7s; }
+.feathers span:nth-child(9)  { left: 42%; animation-delay: 5s; }
+.feathers span:nth-child(10) { left: 58%; animation-delay: 9s; }
+.feathers span:nth-child(11) { left: 70%; animation-delay: 11s; }
+.feathers span:nth-child(12) { left: 84%; animation-delay: 2.5s; }
+.feathers span:nth-child(13) { left: 12%; animation-delay: 12s; font-size: 16px; }
+.feathers span:nth-child(14) { left: 33%; animation-delay: 6.5s; font-size: 18px; }
+.feathers span:nth-child(15) { left: 66%; animation-delay: 10s; font-size: 14px; }
+.feathers span:nth-child(16) { left: 90%; animation-delay: 4.5s; font-size: 20px; }
 @keyframes drift {
   0%   { transform: translateY(-10vh) rotate(0deg);   opacity: 0; }
   10%  { opacity: 0.55; }
