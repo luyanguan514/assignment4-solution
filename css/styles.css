@@ -88,6 +88,7 @@ body {
 .feathers span:nth-child(14) { left: 33%; animation-delay: 6.5s; font-size: 18px; }
 .feathers span:nth-child(15) { left: 66%; animation-delay: 10s; font-size: 14px; }
 .feathers span:nth-child(16) { left: 90%; animation-delay: 4.5s; font-size: 20px; }
+
 @keyframes drift {
   0%   { transform: translateY(-10vh) rotate(0deg);   opacity: 0; }
   10%  { opacity: 0.55; }
