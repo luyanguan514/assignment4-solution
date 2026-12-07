@@ -8,12 +8,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-
-  <!-- ============================================================
-       DECORATIVE BACKDROP
-       Pure decoration — hidden from screen readers with aria-hidden.
-       The actual visuals come from css/styles.css (.stars, .moon, .feathers).
-       ============================================================ -->
+ 
   <div class="sky" aria-hidden="true">
     <div class="stars"></div>
     <div class="moon"></div>
@@ -36,13 +31,7 @@
       <span>✧</span>
     </div>
   </div>
-
-  <!-- ============================================================
-       HERO SECTION
-       Title, subtitle, and welcome text.
-       Illustration removed — the hero is now a single centered column
-       (see css/styles.css section 5).
-       ============================================================ -->
+ 
   <header class="hero">
     <div class="hero-text">
       <h1>Columbina's Celestial Greeting Garden</h1>
@@ -53,18 +42,10 @@
       </p>
     </div>
   </header>
-
-  <!-- ============================================================
-       GREETING SECTION (main interactive area)
-       ============================================================ -->
+ 
   <main class="greeting-section" id="greeting">
     <h2>Whose name shall I sing for today?</h2>
-
-    <!--
-      FORM — submitting this triggers script.js's handleGreeting().
-      `novalidate` lets us show our own friendly prompt instead of the
-      browser's default popup when the field is empty.
-    -->
+ 
     <form id="greeting-form" class="greeting-form" novalidate>
       <label for="name-input">Name</label>
       <input
@@ -76,27 +57,14 @@
         required
       />
       <button type="submit" id="greet-btn">Meet Columbina ♡</button>
-    </form>
-
-    <!--
-      OUTPUT AREA — script.js fills this with "Hello, X ♡" or "Goodbye, X ♡".
-      role="status" + aria-live="polite" lets screen readers announce the
-      result automatically after the button is clicked.
-    -->
+    </form> 
     <div
       id="greeting-output"
       class="greeting-output"
       role="status"
       aria-live="polite"
       aria-atomic="true"
-    ></div>
-
-    <!--
-      ANIMATED CHARACTER — drawn entirely in CSS (no image needed).
-      The .wave and .farewell classes are toggled by script.js.
-      aria-hidden because it's decorative; the text message above is the
-      accessible version.
-    -->
+    ></div> 
     <div class="character" id="character" aria-hidden="true">
       <div class="character-figure">
         <div class="head"></div>
@@ -106,35 +74,18 @@
       </div>
       <div class="particles" id="particles"></div>
     </div>
-  </main>
-
-  <!-- ============================================================
-       HISTORY SECTION
-       script.js adds <li> elements here each time a name is greeted.
-       ============================================================ -->
+  </main> 
   <section class="history-section" aria-labelledby="history-title">
     <h2 id="history-title">Whispers from the Garden</h2>
     <ul id="history-list" class="history-list">
       <li class="empty-note">No names have been whispered yet...</li>
     </ul>
   </section>
-
-  <!-- ============================================================
-       FOOTER
-       ============================================================ -->
+ 
   <footer class="footer">
     <p>Made with moonlit affection ♡</p>
   </footer>
-
-  <!-- ============================================================
-       SCRIPTS — ORDER MATTERS!
-       1. SpeakHello.js       → defines window.helloSpeaker
-       2. SpeakGoodBye.js     → defines window.byeSpeaker
-       3. script.js           → uses BOTH libraries above
-
-       If you swap the order, you'll get
-       "ReferenceError: helloSpeaker is not defined".
-       ============================================================ -->
+ 
   <script src="SpeakHello.js"></script>
   <script src="SpeakGoodBye.js"></script>
   <script src="script.js"></script>
